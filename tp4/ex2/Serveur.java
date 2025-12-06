@@ -1,0 +1,14 @@
+import java.rmi.Naming;
+import java.rmi.registry.LocateRegistry;
+
+public class Serveur {
+    public static void main(String[] args) {
+        try {
+            LocateRegistry.createRegistry(1099);
+            Implementation i = new Implementation();
+            Naming.bind("etud", i);
+        } catch (Exception e) {
+            System.out.println("Fama mouchkla");
+        }
+    }
+}
